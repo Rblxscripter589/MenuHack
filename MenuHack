@@ -1,0 +1,424 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+local function getPlayerFromArg(arg)
+    if typeof(arg) == "Instance" and arg:IsA("Player") then
+        return arg
+    end
+    return nil
+end
+
+ReplicatedStorage.HackerKillEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.Health = 0
+        end
+    end
+end)
+
+ReplicatedStorage.HackerTeleportEvent.OnServerEvent:Connect(function(sender, target, position)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        if root then
+            root.CFrame = root.CFrame + Vector3.new(0, 50, 0)
+        end
+    end
+end)
+
+ReplicatedStorage.HackerSpeedEvent.OnServerEvent:Connect(function(sender, target, speed)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = speed or 100
+        end
+    end
+end)
+
+ReplicatedStorage.HackerFOVEvent.OnServerEvent:Connect(function(sender, target, fov)
+    -- Optionally log or sync FOV change, but FOV is client-side only
+end)
+
+ReplicatedStorage.HackerTeleportToCameraEvent.OnServerEvent:Connect(function(sender, target, camPos)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        if root then
+            root.CFrame = CFrame.new(camPos)
+        end
+    end
+end)
+
+ReplicatedStorage.HackerJumpEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.JumpPower = 150
+        end
+    end
+end)
+
+ReplicatedStorage.HackerGravityEvent.OnServerEvent:Connect(function(sender)
+    workspace.Gravity = 50
+end)
+
+ReplicatedStorage.HackerHealthEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.Health = humanoid.MaxHealth
+        end
+    end
+end)
+
+ReplicatedStorage.HackerInvisibleEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        for _, part in player.Character:GetChildren() do
+            if part:IsA("BasePart") then
+                part.Transparency = 1
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerSizeEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        player.Character:ScaleTo(1.5)
+    end
+end)
+
+ReplicatedStorage.HackerSitEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.Sit = true
+        end
+    end
+end)
+
+ReplicatedStorage.HackerFreezeEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = 0
+        end
+    end
+end)
+
+ReplicatedStorage.HackerUnfreezeEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = 16
+        end
+    end
+end)
+
+ReplicatedStorage.HackerGodEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.MaxHealth = math.huge
+            humanoid.Health = math.huge
+        end
+    end
+end)
+
+ReplicatedStorage.HackerTPPlayerEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    -- Teleport to another player (example: first found)
+    for _, targetPlayer in Players:GetPlayers() do
+        if targetPlayer ~= player and targetPlayer.Character then
+            local root = player.Character:FindFirstChild("HumanoidRootPart")
+            local targetRoot = targetPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if root and targetRoot then
+                root.CFrame = targetRoot.CFrame
+            end
+            break
+        end
+    end
+end)
+
+ReplicatedStorage.HackerBringAllEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        for _, targetPlayer in Players:GetPlayers() do
+            if targetPlayer ~= player and targetPlayer.Character then
+                local targetRoot = targetPlayer.Character:FindFirstChild("HumanoidRootPart")
+                if targetRoot and root then
+                    targetRoot.CFrame = root.CFrame
+                end
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerKickEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player ~= sender then
+        player:Kick("Kicked by hacker menu")
+    end
+end)
+
+ReplicatedStorage.HackerBanEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player ~= sender then
+        player:Kick("Banned by hacker menu")
+        -- Add ban logic here if you have a ban system
+    end
+end)
+
+ReplicatedStorage.HackerCloneEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player and player.Character then
+        local clone = player.Character:Clone()
+        clone.Parent = workspace
+        clone:PivotTo(player.Character:GetPivot() + Vector3.new(5,0,0))
+        -- Ensure clone is visible and not anchored
+        for _, part in clone:GetChildren() do
+            if part:IsA("BasePart") then
+                part.Anchored = false
+                part.CanCollide = true
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerExplodeEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        if root then
+            local explosion = Instance.new("Explosion")
+            explosion.Position = root.Position
+            explosion.Parent = workspace
+        end
+    end
+end)
+
+ReplicatedStorage.HackerFireEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        for _, part in player.Character:GetChildren() do
+            if part:IsA("BasePart") then
+                local fire = Instance.new("Fire")
+                fire.Parent = part
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerSmokeEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        for _, part in player.Character:GetChildren() do
+            if part:IsA("BasePart") then
+                local smoke = Instance.new("Smoke")
+                smoke.Parent = part
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerSparkleEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        for _, part in player.Character:GetChildren() do
+            if part:IsA("BasePart") then
+                local sparkle = Instance.new("Sparkles")
+                sparkle.Parent = part
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerConfuseEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = -16
+        end
+    end
+end)
+
+ReplicatedStorage.HackerBlindEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "BlindEffect"
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(1,0,1,0)
+    frame.BackgroundColor3 = Color3.new(0,0,0)
+    frame.Parent = gui
+    gui.Parent = player:WaitForChild("PlayerGui")
+end)
+
+ReplicatedStorage.HackerLagEvent.OnServerEvent:Connect(function(sender, target)
+    for i = 1, 100 do
+        task.wait(0.01)
+    end
+end)
+
+ReplicatedStorage.HackerCrashEvent.OnServerEvent:Connect(function(sender, target)
+    while true do end
+end)
+
+ReplicatedStorage.HackerUnlockEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        for _, part in player.Character:GetChildren() do
+            if part:IsA("BasePart") then
+                part.Locked = false
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerLockEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        for _, part in player.Character:GetChildren() do
+            if part:IsA("BasePart") then
+                part.Locked = true
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerTPBaseEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    local baseplate = workspace:FindFirstChild("Baseplate")
+    if baseplate and player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        if root then
+            root.CFrame = baseplate.CFrame + Vector3.new(0,5,0)
+        end
+    end
+end)
+
+ReplicatedStorage.HackerTPSpawnEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    local spawn = workspace:FindFirstChild("SpawnLocation")
+    if spawn and player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        if root then
+            root.CFrame = spawn.CFrame + Vector3.new(0,5,0)
+        end
+    end
+end)
+
+ReplicatedStorage.HackerTPRandomEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        if root then
+            root.CFrame = CFrame.new(math.random(-100,100), 10, math.random(-100,100))
+        end
+    end
+end)
+
+ReplicatedStorage.HackerTPAllEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        for _, targetPlayer in Players:GetPlayers() do
+            if targetPlayer.Character then
+                local targetRoot = targetPlayer.Character:FindFirstChild("HumanoidRootPart")
+                if targetRoot and root then
+                    targetRoot.CFrame = root.CFrame
+                end
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerRemoveHatEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        for _, child in player.Character:GetChildren() do
+            if child:IsA("Accessory") then
+                child:Destroy()
+            end
+        end
+    end
+end)
+
+ReplicatedStorage.HackerGiveHatEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    -- Example: Give a dummy hat
+    if player.Character then
+        local hat = Instance.new("Part")
+        hat.Name = "HackerHat"
+        hat.Size = Vector3.new(2,1,2)
+        hat.Position = player.Character:GetPivot().Position + Vector3.new(0,3,0)
+        hat.Parent = player.Character
+    end
+end)
+
+ReplicatedStorage.HackerGiveToolEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    -- Example: Give a dummy tool
+    local tool = Instance.new("Tool")
+    tool.Name = "HackerTool"
+    tool.Parent = player.Backpack
+end)
+
+ReplicatedStorage.HackerRemoveToolEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    for _, tool in player.Backpack:GetChildren() do
+        if tool:IsA("Tool") then
+            tool:Destroy()
+        end
+    end
+end)
+
+ReplicatedStorage.HackerSuperJumpEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.JumpPower = 200
+        end
+    end
+end)
+
+ReplicatedStorage.HackerSuperSpeedEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = 200
+        end
+    end
+end)
+
+ReplicatedStorage.HackerSuperSizeEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        player.Character:ScaleTo(2)
+    end
+end)
+
+ReplicatedStorage.HackerMiniSizeEvent.OnServerEvent:Connect(function(sender, target)
+    local player = getPlayerFromArg(target) or sender
+    if player.Character then
+        player.Character:ScaleTo(0.5)
+    end
+end)
+
+ReplicatedStorage.HackerESPEvent.OnServerEvent:Connect(function(sender, target)
+    -- ESP is client-side, nothing needed here
+end)
+
